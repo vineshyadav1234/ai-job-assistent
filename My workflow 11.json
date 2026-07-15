@@ -1,0 +1,340 @@
+{
+  "name": "My workflow 11",
+  "nodes": [
+    {
+      "parameters": {
+        "url": "https://api.apify.com/v2/datasets/nbzlbOrGv9BO7ysEY/items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "apify_api_YyrPhSx7hZq1RtgnZ5WujJ6Xkwpsx81wbXaD"
+            },
+            {}
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -336,
+        -112
+      ],
+      "id": "673c81b1-b7f4-4c87-85a8-45f355d0d0c7",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "de2fb42f-9c4a-420f-8242-e9af4b41f825",
+              "name": "title",
+              "value": "={{$json.title}}",
+              "type": "string"
+            },
+            {
+              "id": "ccf2bf19-5cd2-4d92-a383-6fa9c1d84c2b",
+              "name": "company",
+              "value": "={{$json.companyName}}",
+              "type": "string"
+            },
+            {
+              "id": "305c6ee4-0d88-4f4d-9799-3e2b9c28bfe3",
+              "name": "location",
+              "value": "={{$json.location}}",
+              "type": "string"
+            },
+            {
+              "id": "27e5af64-7af8-40f0-8dfb-65c8bcd09ef8",
+              "name": "url",
+              "value": "={{$json.url}}",
+              "type": "string"
+            },
+            {
+              "id": "c59ebbf9-accd-4c39-947e-5609e57340b9",
+              "name": "postedAt",
+              "value": "={{$json.postedAt}}",
+              "type": "string"
+            },
+            {
+              "id": "93c0de28-5881-4afc-82c7-3057e9a38c42",
+              "name": "description",
+              "value": "={{$json.descriptionText}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -176,
+        -176
+      ],
+      "id": "b12db211-c32a-464f-83fd-4a0e3ee87b75",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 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"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"llama-3.3-70b-versatile\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are an expert career advisor. Return ONLY valid JSON.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Analyze this job.\\n\\nJob Title: {{$json.title}}\\nCompany: {{$json.company}}\\nLocation: {{$json.location}}\\n\\nCandidate Skills:\\n- SQL\\n- Python\\n- Power BI\\n- Excel\\n- Machine Learning\\n\\nReturn ONLY this JSON:\\n{\\n  \\\"match_score\\\": 0,\\n  \\\"should_apply\\\": \\\"Yes or No\\\",\\n  \\\"missing_skills\\\": [],\\n  \\\"reason\\\": \\\"\\\"\\n}\"\n    }\n  ],\n  \"temperature\": 0.2,\n  \"response_format\": {\n    \"type\": \"json_object\"\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        0,
+        -64
+      ],
+      "id": "7939ce99-d0ce-4af2-b370-c52c797f0c38",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "17Mi6LLo9xcOL2H-SeGhUPokHH85aQmTk3H4h0YTMhX8",
+          "mode": "list",
+          "cachedResultName": "AI Job Hunter",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17Mi6LLo9xcOL2H-SeGhUPokHH85aQmTk3H4h0YTMhX8/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "job",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/17Mi6LLo9xcOL2H-SeGhUPokHH85aQmTk3H4h0YTMhX8/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company",
+              "displayName": "Company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Match Score",
+              "displayName": "Match Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Should Apply",
+              "displayName": "Should Apply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Missing Skills",
+              "displayName": "Missing Skills",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reason",
+              "displayName": "Reason",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Apply",
+              "displayName": "Apply",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        368,
+        -16
+      ],
+      "id": "fff6851a-1815-4be1-a5c2-df762e1f2fcc",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "bpYN2psD0aH2zalV",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse the JSON returned by Groq\nconst ai = JSON.parse($json.choices[0].message.content);\n\n// Get data from the Set node\nconst job = $('Edit Fields').first().json;\n\nreturn {\n  date: new Date().toISOString().split('T')[0],\n\n  title: job.title,\n  company: job.company,\n  location: job.location,\n  url: job.url,\n\n  match_score: ai.match_score,\n  should_apply: ai.should_apply,\n  missing_skills: ai.missing_skills.join(\", \"),\n  reason: ai.reason\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        -176
+      ],
+      "id": "4d2b86cf-bc45-4d0b-9469-986f23115c12",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -496,
+        -192
+      ],
+      "id": "d182ca87-ed8a-49e9-aaaa-f2408ee1d3d1",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "a0bc180d-9a4e-4354-a53c-8f2468c0e06b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ef6b13a97c5656d7ca28959ef212c0260b66a62ecad38f9b03c36b56da5c0ce0"
+  },
+  "id": "KSqFxa9GOv5VpwzGKC92x",
+  "tags": []
+}
